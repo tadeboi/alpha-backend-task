@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ report.title }}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      padding: 2rem;
+    }
+
+    .report-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+      overflow: hidden;
+    }
+
+    .report-header {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+      color: #ffffff;
+      padding: 2rem 2.5rem;
+    }
+
+    .report-header .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.75;
+      margin-bottom: 0.5rem;
+    }
+
+    .report-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .company-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .company-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    .ticker-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 4px;
+      padding: 0.1rem 0.5rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    .report-body { padding: 2rem 2.5rem; }
+
+    .section { margin-bottom: 2rem; }
+
+    .section-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #5c6bc0;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #e8eaf6;
+    }
+
+    .section p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+
+    .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #374151;
+    }
+
+    .section ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #5c6bc0;
+      font-weight: 700;
+    }
+
+    .risks-list li::before { color: #e53935; }
+
+    .recommendation-box {
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+      border-radius: 0 6px 6px 0;
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #1b5e20;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: #f5f7ff;
+      border: 1px solid #c5cae9;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+
+    .metric-card .metric-name {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5c6bc0;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-card .metric-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a237e;
+    }
+
+    .no-metrics {
+      font-size: 0.9rem;
+      color: #9e9e9e;
+      font-style: italic;
+    }
+
+    .report-footer {
+      background: #f5f5f5;
+      border-top: 1px solid #e0e0e0;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #757575;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="report-wrapper">
+    <header class="report-header">
+      <div class="label">Internal Analyst Briefing</div>
+      <h1>{{ report.title }}</h1>
+      <div class="company-meta">
+        <span><strong>Ticker:</strong> <span class="ticker-badge">{{ report.ticker }}</span></span>
+        <span><strong>Sector:</strong> {{ report.sector }}</span>
+        <span><strong>Analyst:</strong> {{ report.analyst_name }}</span>
+        <span><strong>Date:</strong> {{ report.report_date }}</span>
+      </div>
+    </header>
+
+    <div class="report-body">
+
+      <section class="section">
+        <div class="section-title">Executive Summary</div>
+        <p>{{ report.summary }}</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Key Points</div>
+        <ul>
+          {% for point in report.key_points %}
+          <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Risks</div>
+        <ul class="risks-list">
+          {% for risk in report.risks %}
+          <li>{{ risk }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Recommendation</div>
+        <div class="recommendation-box">{{ report.recommendation }}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Key Metrics</div>
+        {% if report.metrics %}
+        <div class="metrics-grid">
+          {% for metric in report.metrics %}
+          <div class="metric-card">
+            <div class="metric-name">{{ metric.name }}</div>
+            <div class="metric-value">{{ metric.value }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-metrics">No metrics provided for this briefing.</p>
+        {% endif %}
+      </section>
+
+    </div>
+
+    <footer class="report-footer">
+      <span>InsightOps &mdash; Internal Use Only</span>
+      <span>Generated: {{ report.generated_at }}</span>
+    </footer>
+  </div>
+</body>
+</html>
